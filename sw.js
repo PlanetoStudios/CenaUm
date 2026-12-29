@@ -1,4 +1,4 @@
-const C='cena-um-6b5cd0c4';
+const C='cena-um-48506f54';
 const F=["./", "courier-prime-400.woff2", "courier-prime-700.woff2", "fontes.css", "gabarito-400.woff2", "gabarito-500.woff2", "gabarito-700.woff2", "gabarito-800.woff2", "icon-180.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "index.html", "manifest.json"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('cena-um-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
